@@ -1,0 +1,97 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Result results",
+      "transformation": {
+        "fields": [
+          "name",
+          "quotetoken_name",
+          "url",
+          "symbol",
+          "quotetoken_symbol",
+          "fdv",
+          "dexid",
+          "chainid",
+          "priceusd",
+          "marketcap",
+          "pairaddress",
+          "pricenative",
+          "paircreatedat",
+          "h1",
+          "source",
+          "scraped_at"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "name": {
+            "label": "Name",
+            "format": "text"
+          },
+          "quotetoken_name": {
+            "label": "Quotetoken Name",
+            "format": "text"
+          },
+          "url": {
+            "label": "Url",
+            "format": "link"
+          },
+          "symbol": {
+            "label": "Symbol",
+            "format": "text"
+          },
+          "quotetoken_symbol": {
+            "label": "Quotetoken Symbol",
+            "format": "text"
+          },
+          "fdv": {
+            "label": "Fdv",
+            "format": "text"
+          },
+          "dexid": {
+            "label": "Dexid",
+            "format": "text"
+          },
+          "chainid": {
+            "label": "Chainid",
+            "format": "text"
+          },
+          "priceusd": {
+            "label": "Priceusd",
+            "format": "number"
+          },
+          "marketcap": {
+            "label": "Marketcap",
+            "format": "text"
+          },
+          "pairaddress": {
+            "label": "Pairaddress",
+            "format": "text"
+          },
+          "pricenative": {
+            "label": "Pricenative",
+            "format": "number"
+          },
+          "paircreatedat": {
+            "label": "Paircreatedat",
+            "format": "text"
+          },
+          "h1": {
+            "label": "H1",
+            "format": "text"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "scraped_at": {
+            "label": "Scraped At",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "actor": {
+    "id": "wXlvErHsnxNmKfTgD",
+    "fullName": "benthepythondev/dexscreener-pairs-scraper",
+    "title": "DEX Screener Pairs Scraper",
+    "url": "https://apify.com/benthepythondev/dexscreener-pairs-scraper"
+  },
+  "pricing": {
+    "apify-actor-start": {
+      "FREE": 5e-05,
+      "BRONZE": 4.5e-05,
+      "SILVER": 4.25e-05,
+      "GOLD": 4e-05,
+      "PLATINUM": 3.75e-05,
+      "DIAMOND": 3.5e-05
+    },
+    "apify-default-dataset-item": {
+      "FREE": 0.003,
+      "BRONZE": 0.0027,
+      "SILVER": 0.00255,
+      "GOLD": 0.0024,
+      "PLATINUM": 0.00225,
+      "DIAMOND": 0.0021
+    }
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 300,
+    "memoryMbytes": 512
+  },
+  "sampleRun": {
+    "runId": "OaCcKxv4fGC4XBZgd",
+    "datasetId": "wSZO802oMnPKDfwEG",
+    "input": {
+      "query": "USDC",
+      "maxResults": 3
+    },
+    "startedAt": "2026-12-17T03:53:43.231Z",
+    "finishedAt": "2026-12-17T03:53:46.280Z",
+    "status": "SUCCEEDED",
+    "buildId": "GSFTTupy096s9OLay",
+    "buildNumber": "1.0.1",
+    "rows": 3
+  },
+  "upstream": {
+    "endpoint": "https://api.dexscreener.com/latest/dex/search",
+    "queryRequired": true,
+    "pairsObserved": 30,
+    "searchRateLimitPerMinute": 300
+  },
+  "verifiedAt": "2026-12-17"
+}

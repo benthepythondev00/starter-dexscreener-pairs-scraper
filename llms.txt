@@ -1,0 +1,54 @@
+# DEX Screener Pairs Scraper Starter
+
+> Zero-dependency Python and Node.js CLI starter for the DEX Screener Pairs Scraper Apify Actor. Search DEX Screener for a token or pair term and return structured pair rows with name, quotetoken_name, url, symbol, quotetoken_symbol, fdv, dexid, chainid, priceusd, marketcap, pairaddress, pricenative, paircreatedat, h1, source and scraped_at. The starter adds token_pair, price_usd, pair_created_iso, pair_age_days, is_new_pair, dex_venue, fdv_marketcap_ratio and run totals. The upstream `USDC` search returned 30 pairs on 2026-12-17.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/dexscreener-pairs-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~dexscreener-pairs-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Price on Free plan: $0.00005 Actor Start plus $0.003 per result ($3.00 per 1,000 results); Bronze $0.0027; Silver $0.00255; Gold $0.0024 ($2.40 per 1,000 from the Store page); Platinum $0.00225; Diamond $0.0021
+- Inputs: query (required non-empty search term, default USDC) and maxResults (1 to 1000, Actor default and prefill 3)
+- Limits: the Actor reads one search response and does not paginate; the search endpoint documents 300 requests per minute
+- Empty results: a query with no matching pairs returns an empty pairs list and the Actor fails the run with an explicit error
+- Source: reads https://api.dexscreener.com/latest/dex/search?q=USDC through the public keyless DEX Screener API; no DEX Screener account or API key
+- Output: name, quotetoken_name, url, symbol, quotetoken_symbol, fdv, dexid, chainid, priceusd, marketcap, pairaddress, pricenative, paircreatedat, h1, source, scraped_at
+- Derived fields: token_pair, price_usd, pair_created_iso, pair_age_days, is_new_pair, dex_venue, fdv_marketcap_ratio, records_returned, unique_chains, unique_dexs, total_market_cap_usd, total_h1_volume_usd, new_pairs_returned
+- Last verified: 2026-12-17 against live actor wXlvErHsnxNmKfTgD, build 1.0.1, live run OaCcKxv4fGC4XBZgd
+
+## Files
+
+- python/dexscreener_pairs_cli.py: Python 3.9+ CLI, zero dependencies
+- node/dexscreener_pairs_cli.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input
+- examples/sample-output.json: three real rows from live run OaCcKxv4fGC4XBZgd on 2026-12-17
+- skills/dexscreener-pairs-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- schema/: input, dataset, output and actor snapshot JSON
+- docs/starter-research.md: live pricing, adjacent listings, customer voice, source behavior, data rights and verification notes
+- tests/test_starter.py: offline unit tests
+
+## Example input
+
+{"query":"USDC","maxResults":3}
+
+## Output fields
+
+name, quotetoken_name, url, symbol, quotetoken_symbol, fdv, dexid, chainid, priceusd, marketcap, pairaddress, pricenative, paircreatedat, h1, source, scraped_at. The starter adds token_pair, price_usd, pair_created_iso, pair_age_days, is_new_pair, dex_venue, fdv_marketcap_ratio, records_returned, unique_chains, unique_dexs, total_market_cap_usd, total_h1_volume_usd and new_pairs_returned. Raw priceusd and pricenative stay strings; price_usd is a numeric derived field. paircreatedat is Unix epoch milliseconds and can be null, which leaves pair_created_iso and pair_age_days null and is_new_pair false.
+
+## Example commands
+
+python3 python/dexscreener_pairs_cli.py --query USDC --max-results 20 --output pairs.json --csv pairs.csv
+node node/dexscreener_pairs_cli.mjs --query USDC --max-results 20 --output pairs.json --csv pairs.csv
+python3 python/dexscreener_pairs_cli.py --dry-run
+
+## Cost rule
+
+The starter sends maxTotalChargeUsd equal to ceil(memory / 1024) * $0.00005 + maxResults * $0.003 and requests memory=512. With the default maxResults=3 the worst-case cap is $0.00905; maxResults=20 caps at $0.06005; maxResults=1000 caps at $3.00005. Apify charges only for rows actually saved. Use --dry-run to inspect the request before spending.
+
+## Data rights
+
+DEX Screener API reference (https://docs.dexscreener.com/api/reference), API Terms and Conditions (https://docs.dexscreener.com/api/api-terms-and-conditions) and Terms and Conditions (https://docs.dexscreener.com/privacy/terms-and-conditions) describe current access and use terms. The API terms restrict resale and making the API available to third parties, restrict products that compete directly with DEX Screener, and grant a revocable non-exclusive license. Preserve source, scraped_at and url when republishing and check the current terms before commercial use.
+
+## Attribution
+
+Product: https://apify.com/benthepythondev/dexscreener-pairs-scraper. Data source: https://api.dexscreener.com/latest/dex/search. Independent MIT-licensed starter, not an official DEX Screener or Apify product.
